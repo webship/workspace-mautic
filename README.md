@@ -1,5 +1,9 @@
 # @webship.co/workspace-mautic
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-mautic) · [GitHub](https://github.com/webship/workspace-mautic) · [Issues](https://github.com/webship/workspace-mautic/issues) · [Releases](https://github.com/webship/workspace-mautic/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/mautic) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Mautic, the open-source marketing automation platform, for the [Webship Workspace](https://github.com/webship/workspace)
 dashboard: a builder that makes a real Mautic site in containers, from its release package, installed with the site's
 own command-line installer, served by Apache, its mail sent to the project's mail catcher and its scheduled tasks
@@ -17,7 +21,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 containers is a plain verb of the container tool (`config`, `start`, `exec`, `describe`, `launch`), the way the
 workspace's own builders call it.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -26,6 +30,8 @@ bash core/scripts/plugins.sh --activate mautic --with-needs                     
 bash core/scripts/plugins.sh --install mautic                                      # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure mautic                                    # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require mautic --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove mautic` then takes the package out of
@@ -107,6 +113,18 @@ plugin keeps the shape of the reference and changes only this:
 No public domain, no hosted service and no account anywhere: on DDEV the site answers at `https://<name>.ddev.site`
 through the container tool's router; on the other runtimes at the address the build prints (see [Runtimes](#runtimes)).
 Only the open-source release, with no paid add-on and no marketplace package.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Mautic (the build makes them with its own tools).
+
+| User | Role in Mautic | What they can do |
+| --- | --- | --- |
+| `administrator` | Administrator | Everything |
+| `marketer` | role Marketer (custom) | Contacts, segments, campaigns, emails |
+| `sales` | role Sales (custom) | Own contacts |
+
+Roles as Mautic documents them: https://docs.mautic.org/en/5.x/users_roles/managing_roles.html
 
 ## The commands
 
